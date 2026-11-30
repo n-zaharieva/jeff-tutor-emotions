@@ -54,7 +54,7 @@ The only input is text: the message the student types. This matches how students
 tutor chatbot, so nothing extra is asked of them. It is also a limitation: Jeff reads English text only, so tone
 of voice, facial expressions and typing behaviour, which could reveal frustration or distress, are not available.
 
-The direct users are university students who use an AI tutor for calculus or Dutch. They do
+The direct users are university students who use an AI tutor, for example for mathematics or a language. They do
 not see Jeff, only a tutor that adapts to them. Teachers and student counsellors are indirect users: they receive
 the cases Jeff flags, such as a possibly distressed student, because these decisions should not be left to the
 model alone.
@@ -182,7 +182,7 @@ uv run --project ../jeff python evaluate_baseline.py
 # Experiment 2: tutor labels described in words (triage adapter)
 uv run --project ../jeff python evaluate_described_labels.py
 
-# Experiments 3 and 4: base model before and after LoRA fine-tuning (about 10 minutes on a laptop;
+# Experiment 3 (3a and 3b): base model before and after LoRA fine-tuning (about 10 minutes on a laptop;
 # this retrains the adapter and overwrites tutor_adapter/ and results_finetuned.csv)
 uv run --project ../jeff --with peft --with transformers --with accelerate python train_tutor_adapter.py
 ```
