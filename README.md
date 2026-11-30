@@ -142,6 +142,7 @@ All per-message predictions are in `results_baseline.csv`, `results_described_la
 ## 6. How to run it
 
 Tested on macOS with Apple silicon. Jeff's local mode runs on Apple silicon or NVIDIA GPUs.
+Python 3.14 is used because PyTorch has no wheels for Python 3.15 yet.
 
 **1. Install uv** (Python package manager):
 
@@ -150,37 +151,44 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"   # if uv is not found afterwards
 ```
 
-**2. Install Jeff next to this repository:**
+**2. Download this repository and Jeff into the same folder:**
 
 ```bash
-cd ~
+mkdir jeff-project && cd jeff-project
+git clone https://github.com/n-zaharieva/jeff-tutor-emotions.git
 git clone https://github.com/firelex/jeff.git
 cd jeff
-uv python pin 3.14     # PyTorch has no wheels for Python 3.15 yet
+git checkout COMMIT     # the Jeff version used in this project
+uv python pin 3.14
 uv sync
+cd ../jeff-tutor-emotions
 ```
 
-Jeff version used: *59898ae*, base model `mstrasser/jeff-base`
-revision `v1.4`.
-
-**3. Run the experiments from this repository's folder**, using Jeff's environment (`--project ../jeff`):
+**3. Try the fine-tuned model yourself** (uses the trained adapter in `tutor_adapter/`):
 
 ```bash
-cd ~/jeff-tutor-emotions
+uv run --project ../jeff --with peft --with transformers --with accelerate python try_jeff.py
+```
 
+Type a student message and press Enter to see the label, its probability and the tutor's action, both for the
+fine-tuned model and for the base model before fine-tuning. Type `q` to quit.
+
+**4. Reproduce the experiments:**
+
+```bash
 # Experiment 1: ready-made emotion adapter
 uv run --project ../jeff python evaluate_baseline.py
 
 # Experiment 2: tutor labels described in words (triage adapter)
 uv run --project ../jeff python evaluate_described_labels.py
 
-# Experiment 3: base model before and after LoRA fine-tuning
+# Experiments 3 and 4: base model before and after LoRA fine-tuning (about 10 minutes on a laptop;
+# this retrains the adapter and overwrites tutor_adapter/ and results_finetuned.csv)
 uv run --project ../jeff --with peft --with transformers --with accelerate python train_tutor_adapter.py
 ```
 
-The first run of each script downloads the model and adapters from Hugging Face (about 1.8 GB). Warnings about
-`causal_conv1d` and `flash-linear-attention` can be ignored: these speed-ups exist only for NVIDIA GPUs.
-
+The first run downloads the model and adapters from Hugging Face (about 1.8 GB). Warnings about `causal_conv1d`
+and `flash-linear-attention` can be ignored: these speed-ups exist only for NVIDIA GPUs.
 ## 7. Files
 
 | File | What it is |
