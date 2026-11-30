@@ -158,7 +158,7 @@ mkdir jeff-project && cd jeff-project
 git clone https://github.com/n-zaharieva/jeff-tutor-emotions.git
 git clone https://github.com/firelex/jeff.git
 cd jeff
-git checkout COMMIT     # the Jeff version used in this project
+git checkout 59898ae   # the Jeff version used in this project
 uv python pin 3.14
 uv sync
 cd ../jeff-tutor-emotions
