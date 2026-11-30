@@ -211,7 +211,7 @@ and `flash-linear-attention` can be ignored: these speed-ups exist only for NVID
 - One training run with one random seed.
 - AI-assisted, not real, data; real students write differently (typos, other languages, longer context).
 - Text only and one message at a time: the model does not see the conversation history.
-- English only: the Dutch tutor's students may write in Dutch.
+- English only: language learners may mix in words from the language they are learning, or write in imperfect English, which Jeff may misread.
 - The label mapping in experiment 1 was my own choice; another mapping would change its results.
 
 ### Human-AI teaming
