@@ -200,6 +200,7 @@ and `flash-linear-attention` can be ignored: these speed-ups exist only for NVID
 | `results_*.csv` | Every prediction of every experiment |
 | `tutor_adapter/` | The trained LoRA adapter (PEFT format) |
 | `test_jeff.py`, `test_emotion.py` | First checks that Jeff runs |
+| `try_jeff.py` | Type your own student messages and see what the fine-tuned model decides |
 
 ## 8. Limitations and ethics
 
