@@ -48,7 +48,7 @@ feels, which is the affective computing side of the project.
 The agent is not embodied. It is an invisible layer inside a text chatbot: before the tutor
 replies, Jeff reads the student's message and decides how the student is doing. No avatar or robot is needed to
 read emotions from text, and because the layer has no face of its own, it can sit behind any tutor, such as
-the calculus and Dutch tutors of my group members.
+the calculus and English tutors of my group members.
 
 The only input is text: the message the student types. This matches how students already use a
 tutor chatbot, so nothing extra is asked of them. It is also a limitation: Jeff reads English text only, so tone
